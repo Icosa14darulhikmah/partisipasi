@@ -124,15 +124,27 @@
     return '';
   }
 
+  function igOk(raw) {
+    var v = String(raw || '').trim()
+      .replace(/^(https?:\/\/)?(www\.)?instagram\.com\//i, '')
+      .replace(/[\/?#].*$/, '')
+      .replace(/^@/, '');
+    if (!v) return 'Username Instagram belum diisi.';
+    if (!/^[A-Za-z0-9._]{1,30}$/.test(v)) return 'Username Instagram tidak valid.';
+    return '';
+  }
+
   $('form').addEventListener('submit', function (ev) {
     ev.preventDefault();
     var division = $('division').value, name = $('name').value;
     var song = $('song').value.trim(), quote = $('quote').value.trim();
+    var instagram = $('instagram').value.trim();
     var err = '';
     if (!division) err = 'Pilih divisi dulu.';
     else if (!name) err = 'Pilih namamu.';
     else if (data.needCode && !$('code').value.trim()) err = 'Isi kode panitia.';
     else if (!photoData) err = 'Unggah fotomu dulu.';
+    else if ((err = igOk(instagram))) { }
     else if ((err = songOk(song))) { }
     else if (!quote) err = 'Tulis kata-kata motivasinya dulu.';
     else if (quote.length > data.maxQuote) err = 'Kata-kata motivasi terlalu panjang.';
@@ -150,6 +162,7 @@
         name: name,
         code: $('code').value,
         song: song,
+        instagram: instagram,
         quote: quote,
         photo: { mime: 'image/jpeg', data: photoData.split(',')[1] }
       })
