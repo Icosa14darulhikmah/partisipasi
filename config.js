@@ -1,0 +1,1 @@
+window.API_URL = 'https://script.google.com/macros/s/AKfycbwB-FLEBOoNsrKVaYUAWwgoqsEWQYkYD2238j6fhKTTTC8BoLmRA0jyIv-kBMCGNs5P/exec';

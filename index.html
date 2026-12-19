@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ICOSA 14 Hall of Fame</title>
+<link rel="icon" type="image/png" sizes="128x128" href="icon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="sky">
+    <div class="wrap">
+      <p class="kicker">Hall of Fame Panitia</p>
+      <h1 id="event">ICOSA 14 – The First Wings</h1>
+      <p class="lead">Isi data kamu sekali, nanti wajah, lagu, dan pesanmu dipajang di frame untuk semua yang membuat acara ini terbang.</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <p class="hint" id="loading">Memuat daftar panitia...</p>
+      <div id="loadError" class="banner" hidden></div>
+
+      <form id="form" novalidate hidden>
+        <div class="field">
+          <label for="division">Divisi</label>
+          <select id="division" required>
+            <option value="">Pilih divisi</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="name">Nama</label>
+          <select id="name" required disabled>
+            <option value="">Pilih divisi dulu</option>
+          </select>
+          <p class="hint">Nama kamu tidak ada di daftar? Hubungi admin.</p>
+        </div>
+
+        <div class="field" id="codeField" hidden>
+          <label for="code">password form</label>
+          <input id="code" type="password" autocomplete="off">
+          <p class="hint">password udah dibagiin, no password no party</p>
+        </div>
+
+        <div class="field">
+          <span class="label" id="photoLabel">foto untuk frame</span>
+          <div class="photo-row">
+            <div class="frame" id="frame"><span>pratinjau frame</span><img id="preview" alt="Pratinjau foto"></div>
+            <div class="drop">
+              <label class="btn-file" for="photo" id="photoBtn">Pilih foto</label>
+              <input id="photo" type="file" accept="image/*" aria-labelledby="photoLabel">
+              <p class="hint" id="photoName">foto bebas sumpah nggak boong, yang penting identitas diri</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="song">Lagu favorit</label>
+          <input id="song" type="url" inputmode="url" autocomplete="off" placeholder="https://open.spotify.com/track/...">
+          <p class="hint">kasih link dari Spotify, ntar muncul di web</p>
+        </div>
+
+        <div class="field">
+          <label for="quote">Kata-kata motivasi untuk ICOSA 14</label>
+          <textarea id="quote" maxlength="280" placeholder="Tulis pesan singkat acara kita"></textarea>
+          <span class="count" id="count">0 / 280</span>
+        </div>
+
+        <button class="submit" id="submit" type="submit">Kirim</button>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+        <p class="hint">kalo ngirim ulang dengan nama yang sama akan menimpa data sebelumnya.</p>
+      </form>
+
+      <section class="thanks" id="thanks" aria-live="polite">
+        <h2>Terima kasih, <span id="thanksName"></span>.</h2>
+        <p class="ok" id="thanksNote">Datamu sudah masuk.</p>
+        <p>maksih udah ngisi form! fotomu akan dipajang di Hall of Fame ICOSA 14. Mau ganti foto, lagu, atau pesan? kirim ulang dengan nama yang sama.</p>
+        <button class="ghost" id="again" type="button">Ubah data</button>
+      </section>
+    </div>
+  </main>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
